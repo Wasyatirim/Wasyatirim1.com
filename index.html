@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WasMining - Profesyonel Kripto Madencilik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff69b4;
+            --primary-dark: #ff1493;
+            --primary-light: #ffebf3;
+            --secondary: #9c27b0;
+            --dark: #333;
+            --darker: #222;
+            --light: #f9f9f9;
+            --lighter: #ffffff;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ff9800;
+            --info: #2196f3;
+            --gray: #888;
+            --gray-light: #eee;
+            --border-radius: 10px;
+            --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--lighter);
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        .currency-display {
+            background-color: var(--primary-light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Auth Container */
+        .auth-container {
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary-light);
+            padding: 2rem;
+        }
+
+        .auth-card {
+            background-color: var(--lighter);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .auth-content {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.2);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: var(--primary);
+            text-decoration: underline;
+            padding: 0;
+            margin-top: 1rem;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .bonus-banner {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-top: 1.5rem;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* Dashboard Styles */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .welcome-banner {
+            background-color: var(--lighter);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .welcome-text h2 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-text p {
+            color: var(--gray);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: var(--lighter);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-title {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-change {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .positive {
+            color: var(--success);
+        }
+
+        .negative {
+            color: var(--danger);
+        }
+
+        /* Mining Control */
+        .mining-section {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .mining-content {
+            background-color: var(--lighter);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .mining-status {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-active {
+            background-color: var(--success);
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+        }
+
+        .status-inactive {
+            background-color: var(--danger);
+        }
+
+        .mining-buttons {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .btn-mining {
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .btn-start {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-stop {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-upgrade {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Tokens Section */
+        .tokens-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .token-card {
+            background-color: var(--lighter);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+        }
+
+        .token-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .token-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .token-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .token-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .token-name {
+            font-weight: 600;
+        }
+
+        .token-symbol {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .token-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .token-change {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        /* Transactions */
+        .transactions-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--lighter);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .transactions-table thead {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .transactions-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .transactions-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .transactions-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tx-type {
+            display: flex;
+            align-items: center;
+        }
+
+        .tx-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .tx-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tx-title {
+            font-weight: 500;
+        }
+
+        .tx-date {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .tx-amount {
+            font-weight: 600;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--lighter);
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .modal-title i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* Telegram Button */
+        .telegram-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #0088cc;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .telegram-button:hover {
+            transform: scale(1.1);
+            background-color: #0077b5;
+        }
+
+        /* Promosyonlar Section */
+        .promotions-section {
+            margin-top: 2rem;
+        }
+
+        .promotion-card {
+            background-color: var(--lighter);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--success);
+        }
+
+        .promotion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .promotion-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .promotion-badge {
+            background-color: var(--success);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .promotion-content {
+            margin-bottom: 1rem;
+        }
+
+        .promotion-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .promotion-date {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .mining-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .currency-display {
+                margin: 1rem 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tokens-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-content {
+                padding: 1.5rem;
+            }
+
+            .tokens-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Hide elements */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Telegram Button -->
+    <a href="https://t.me/wasmining" class="telegram-button" target="_blank">
+        <i class="fab fa-telegram"></i>
+    </a>
+
+    <!-- Auth Container (Visible by default) -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="loginTab">Giriş Yap</div>
+                <div class="auth-tab" id="registerTab">Kayıt Ol</div>
+            </div>
+            
+            <div class="auth-content">
+                <!-- Login Form -->
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail" class="form-label">E-posta</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="E-posta adresiniz" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword" class="form-label">Şifre</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Şifreniz" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Giriş Yap</button>
+                    
+                    <button type="button" class="btn btn-link" id="showRegister">
+                        Hesabınız yok mu? Kayıt olun
+                    </button>
+                </form>
+                
+                <!-- Register Form -->
+                <form id="registerForm" class="hidden">
+                    <div class="form-group">
+                        <label for="registerName" class="form-label">Ad Soyad</label>
+                        <input type="text" id="registerName" class="form-control" placeholder="Ad ve soyadınız" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail" class="form-label">E-posta</label>
+                        <input type="email" id="registerEmail" class="form-control" placeholder="E-posta adresiniz" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword" class="form-label">Şifre</label>
+                        <input type="password" id="registerPassword" class="form-control" placeholder="Şifreniz (min. 6 karakter)" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerConfirmPassword" class="form-label">Şifre Tekrar</label>
+                        <input type="password" id="registerConfirmPassword" class="form-control" placeholder="Şifrenizi tekrar girin" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Kayıt Ol</button>
+                    
+                    <button type="button" class="btn btn-link" id="showLogin">
+                        Zaten hesabınız var mı? Giriş yapın
+                    </button>
+                </form>
+                
+                <!-- Bonus Banner (Shows after successful registration) -->
+                <div id="bonusBanner" class="bonus-banner hidden">
+                    <h3><i class="fas fa-gift"></i> Tebrikler!</h3>
+                    <p>10 H/s hoşgeldin bonusu hesabınıza tanımlanmıştır!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Dashboard (Hidden by default) -->
+    <div id="mainDashboard" class="hidden">
+        <header>
+            <div class="header-container">
+                <a href="#" class="logo">
+                    <i class="fas fa-server"></i>
+                    <span>WasMining</span>
+                </a>
+                
+                <div class="currency-display">
+                    <i class="fas fa-dollar-sign"></i> 1 USD = 40.00 TL
+                </div>
+                
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar">MK</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Hoşgeldiniz, <span id="userName">Kullanıcı</span>!</h2>
+                    <p>Madencilik kazancınızı artırmaya başlayın</p>
+                </div>
+                <div class="bonus-banner">
+                    <i class="fas fa-gift"></i> 10 H/s hoşgeldin bonusu aktif!
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Hash Hızı</div>
+                        <div class="stat-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="hashRate">10 H/s</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> <span>+10 H/s (Bonus)</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Saniyelik Kazanç</div>
+                        <div class="stat-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="secondEarnings">$0.00002</div>
+                    <div class="stat-change">
+                        <span>~$2.50/gün</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Toplam Kazanç</div>
+                        <div class="stat-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="totalEarnings">$0.00</div>
+                    <div class="stat-change">
+                        <span>Çekilebilir: $0.00</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Madencilik Süresi</div>
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="miningTime">00:00:00</div>
+                    <div class="stat-change">
+                        <span>Bugün: 00:00:00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Promosyonlar Section -->
+            <div class="promotions-section">
+                <h2 class="section-title">
+                    <i class="fas fa-gift"></i>
+                    Promosyonlar
+                </h2>
+                
+                <div class="promotion-card">
+                    <div class="promotion-header">
+                        <div class="promotion-title">İlk Yatırım Bonusu</div>
+                        <div class="promotion-badge">%15 Bonus</div>
+                    </div>
+                    <div class="promotion-content">
+                        <p>İlk yatırımınıza %15 ek bonus kazanın! Minimum $10 yatırım gereklidir. Bonusunuz otomatik olarak hesabınıza eklenecektir.</p>
+                    </div>
+                    <div class="promotion-footer">
+                        <div class="promotion-date">Sürekli</div>
+                        <button class="btn btn-primary btn-sm" style="padding: 0.5rem 1rem;">Detaylar</button>
+                    </div>
+                </div>
+                
+                <div class="promotion-card">
+                    <div class="promotion-header">
+                        <div class="promotion-title">Hoşgeldin Bonusu</div>
+                        <div class="promotion-badge">10 H/s</div>
+                    </div>
+                    <div class="promotion-content">
+                        <p>Kayıt olan her kullanıcıya 10 H/s hoşgeldin bonusu! Bu bonus süresiz olarak hesabınızda kalacaktır.</p>
+                    </div>
+                    <div class="promotion-footer">
+                        <div class="promotion-date">Sürekli</div>
+                        <button class="btn btn-primary btn-sm" style="padding: 0.5rem 1rem;">Detaylar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mining-section">
+                <div class="mining-content">
+                    <h2 class="section-title">
+                        <i class="fas fa-coins"></i>
+                        Token Bakiyeleriniz
+                    </h2>
+                    
+                    <div class="tokens-grid">
+                        <div class="token-card">
+                            <div class="token-header">
+                                <div class="token-info">
+                                    <img src="https://cryptologos.cc/logos/usd-coin-usdc-logo.png" class="token-icon">
+                                    <div>
+                                        <div class="token-name">USD Coin</div>
+                                        <div class="token-symbol">USDC</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="token-price">0.00 USDC</div>
+                            <div class="token-change">
+                                <i class="fas fa-exchange-alt"></i> <span>1 USDC = 1.00 USD</span>
+                            </div>
+                        </div>
+                        
+                        <div class="token-card">
+                            <div class="token-header">
+                                <div class="token-info">
+                                    <img src="https://cryptologos.cc/logos/tether-usdt-logo.png" class="token-icon">
+                                    <div>
+                                        <div class="token-name">Tether</div>
+                                        <div class="token-symbol">USDT</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="token-price">0.00 USDT</div>
+                            <div class="token-change">
+                                <i class="fas fa-exchange-alt"></i> <span>1 USDT = 1.00 USD</span>
+                            </div>
+                        </div>
+                        
+                        <div class="token-card">
+                            <div class="token-header">
+                                <div class="token-info">
+                                    <img src="https://cryptologos.cc/logos/bitcoin-btc-logo.png" class="token-icon">
+                                    <div>
+                                        <div class="token-name">Bitcoin</div>
+                                        <div class="token-symbol">BTC</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="token-price">0.00 BTC</div>
+                            <div class="token-change positive">
+                                <i class="fas fa-arrow-up"></i> <span>+2.5% (24s)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="token-card">
+                            <div class="token-header">
+                                <div class="token-info">
+                                    <img src="https://cryptologos.cc/logos/ethereum-eth-logo.png" class="token-icon">
+                                    <div>
+                                        <div class="token-name">Ethereum</div>
+                                        <div class="token-symbol">ETH</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="token-price">0.00 ETH</div>
+                            <div class="token-change positive">
+                                <i class="fas fa-arrow-up"></i> <span>+1.8% (24s)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="token-card">
+                            <div class="token-header">
+                                <div class="token-info">
+                                    <img src="https://cryptologos.cc/logos/bnb-bnb-logo.png" class="token-icon">
+                                    <div>
+                                        <div class="token-name">BNB</div>
+                                        <div class="token-symbol">BNB</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="token-price">0.00 BNB</div>
+                            <div class="token-change negative">
+                                <i class="fas fa-arrow-down"></i> <span>-0.5% (24s)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button class="btn btn-primary" id="depositBtn">
+                            <i class="fas fa-plus"></i> Yatırım Yap
+                        </button>
+                        <button class="btn btn-outline" id="withdrawBtn">
+                            <i class="fas fa-minus"></i> Çekim Yap
+                        </button>
+                        <button class="btn btn-outline" id="convertBtn">
+                            <i class="fas fa-exchange-alt"></i> Dönüştür
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="mining-control">
+                    <div class="mining-content">
+                        <h2 class="section-title">
+                            <i class="fas fa-hard-hat"></i>
+                            Madencilik Kontrol
+                        </h2>
+                        
+                        <div class="mining-status">
+                            <div class="status-indicator status-inactive"></div>
+                            <div class="status-text">Madencilik Durdu</div>
+                        </div>
+                        
+                        <div class="mining-buttons">
+                            <button class="btn btn-mining btn-start" id="startMiningBtn">
+                                <i class="fas fa-play"></i> Madencilik Başlat
+                            </button>
+                            <button class="btn btn-mining btn-stop" disabled id="stopMiningBtn">
+                                <i class="fas fa-stop"></i> Madencilik Durdur
+                            </button>
+                            <button class="btn btn-mining btn-upgrade" id="upgradeBtn">
+                                <i class="fas fa-bolt"></i> Hash Hızını Artır
+                            </button>
+                        </div>
+                        
+                        <div style="margin-top: 2rem;">
+                            <h3 class="section-title">
+                                <i class="fas fa-history"></i>
+                                Son İşlemler
+                            </h3>
+                            
+                            <table class="transactions-table">
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="tx-type">
+                                                <div class="tx-icon">
+                                                    <i class="fas fa-gift"></i>
+                                                </div>
+                                                <div class="tx-details">
+                                                    <div class="tx-title">Hoşgeldin Bonusu</div>
+                                                    <div class="tx-date">Bugün, 10:45</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="tx-amount positive">+10 H/s</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="tx-type">
+                                                <div class="tx-icon">
+                                                    <i class="fas fa-bolt"></i>
+                                                </div>
+                                                <div class="tx-details">
+                                                    <div class="tx-title">Hash Hızı Testi</div>
+                                                    <div class="tx-date">Bugün, 10:40</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="tx-amount">10 H/s</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Deposit Modal -->
+    <div class="modal" id="depositModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-wallet"></i>
+                    Yatırım Yap
+                </h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="depositAmount" class="form-label">Miktar (USD)</label>
+                    <input type="number" id="depositAmount" class="form-control" placeholder="Minimum $10">
+                </div>
+                
+                <div class="form-group">
+                    <label for="depositMethod" class="form-label">Yöntem</label>
+                    <select id="depositMethod" class="form-control">
+                        <option value="bank">Banka Havalesi (40 TL = 1 USD)</option>
+                        <option value="usdt">USDT (TRC20)</option>
+                        <option value="btc">Bitcoin (BTC)</option>
+                        <option value="eth">Ethereum (ETH)</option>
+                    </select>
+                </div>
+                
+                <div id="bankDepositInfo">
+                    <div class="form-group">
+                        <label class="form-label">Banka Bilgileri</label>
+                        <div style="background-color: var(--primary-light); padding: 1rem; border-radius: var(--border-radius);">
+                            <p><strong>Banka Adı:</strong> WasMining Bank</p>
+                            <p><strong>Şube Kodu:</strong> 1234</p>
+                            <p><strong>Hesap No:</strong> 5678901234</p>
+                            <p><strong>IBAN:</strong> TR12 3456 7890 1234 5678 9012 34</p>
+                            <p><strong>Alıcı Adı:</strong> WasMining LTD</p>
+                        </div>
+                        <p class="form-text">Havale yaptıktan sonra dekontu destek ekibine iletin</p>
+                    </div>
+                </div>
+                
+                <div id="cryptoDepositInfo" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label" id="cryptoDepositLabel">USDT (TRC20) Adresi</label>
+                        <div style="background-color: var(--primary-light); padding: 1rem; border-radius: var(--border-radius);">
+                            <code style="word-break: break-all;" id="cryptoAddress">TNPmKjZ6QYdXJ7C8n9RvW1a2b3c4d5e6f7g8</code>
+                            <button class="btn btn-sm" style="margin-top: 0.5rem; background-color: var(--primary); color: white;" id="copyAddressBtn">
+                                <i class="fas fa-copy"></i> Adresi Kopyala
+                            </button>
+                        </div>
+                        <p class="form-text" id="cryptoDepositText">Sadece TRC20 ağı üzerinden USDT gönderin</p>
+                    </div>
+                </div>
+
+                <div class="bonus-banner">
+                    <h4><i class="fas fa-gift"></i> İlk Yatırım Bonusu!</h4>
+                    <p>İlk yatırımınıza %15 ek bonus alacaksınız!</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="confirmDeposit">
+                    <i class="fas fa-check"></i> Onayla
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Withdraw Modal -->
+    <div class="modal" id="withdrawModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Çekim Yap
+                </h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="withdrawAmount" class="form-label">Miktar (USD)</label>
+                    <input type="number" id="withdrawAmount" class="form-control" placeholder="Minimum $5">
+                </div>
+                
+                <div class="form-group">
+                    <label for="withdrawMethod" class="form-label">Yöntem</label>
+                    <select id="withdrawMethod" class="form-control">
+                        <option value="usdt">USDT (TRC20)</option>
+                        <option value="bank">Banka Havalesi (TRY)</option>
+                    </select>
+                </div>
+                
+                <div id="usdtWithdrawInfo">
+                    <div class="form-group">
+                        <label for="usdtAddress" class="form-label">USDT (TRC20) Cüzdan Adresi</label>
+                        <input type="text" id="usdtAddress" class="form-control" placeholder="TNPmKjZ6QYdXJ7C8n9RvW1a2b3c4d5e6f7g8">
+                    </div>
+                </div>
+                
+                <div id="bankWithdrawInfo" style="display: none;">
+                    <div class="form-group">
+                        <label for="bankName" class="form-label">Banka Adı</label>
+                        <input type="text" id="bankName" class="form-control" placeholder="Ör: Ziraat Bankası">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="iban" class="form-label">IBAN</label>
+                        <input type="text" id="iban" class="form-control" placeholder="TR12 3456 7890 1234 5678 9012 34">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <p class="form-text">
+                        <i class="fas fa-info-circle"></i> Çekimler komisyonsuz olarak işlenmektedir. Banka havaleleri en geç 15 dakika içinde tamamlanır.
+                    </p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="confirmWithdraw">
+                    <i class="fas fa-check"></i> Çekim Talebi Gönder
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Convert Modal -->
+    <div class="modal" id="convertModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-exchange-alt"></i>
+                    Token Dönüştür
+                </h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="convertFrom" class="form-label">Dönüştürülecek Token</label>
+                    <select id="convertFrom" class="form-control">
+                        <option value="usdt">USDT</option>
+                        <option value="usdc">USDC</option>
+                        <option value="btc">BTC</option>
+                        <option value="eth">ETH</option>
+                        <option value="bnb">BNB</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="convertAmount" class="form-label">Miktar</label>
+                    <input type="number" id="convertAmount" class="form-control" placeholder="0.00">
+                    <p class="form-text">Kullanılabilir bakiye: <span id="availableBalance">0.00</span></p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="convertTo" class="form-label">Hedef Token</label>
+                    <select id="convertTo" class="form-control">
+                        <option value="usdt">USDT</option>
+                        <option value="usdc">USDC</option>
+                        <option value="btc">BTC</option>
+                        <option value="eth">ETH</option>
+                        <option value="bnb">BNB</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Alacağınız Miktar</label>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">
+                        <span id="convertedAmount">0.00</span> <span id="convertedSymbol">USDT</span>
+                    </div>
+                    <p class="form-text">1 USDT = 1.00 USDC (Döviz kuru: 1.00)</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="confirmConvert">
+                    <i class="fas fa-exchange-alt"></i> Dönüştür
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Upgrade Modal -->
+    <div class="modal" id="upgradeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-bolt"></i>
+                    Hash Hızını Artır
+                </h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="hashAmount" class="form-label">Ek Hash Hızı (H/s)</label>
+                    <input type="number" id="hashAmount" class="form-control" value="10" min="10" step="10">
+                    <p class="form-text">10 H/s = $5 (Günlük ~$2.5 kazandırır)</p>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Toplam Maliyet</label>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">
+                        $<span id="upgradeCost">5.00</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="upgradePaymentMethod" class="form-label">Ödeme Yöntemi</label>
+                    <select id="upgradePaymentMethod" class="form-control">
+                        <option value="balance">Bakiyeden Öde (USDT/USDC)</option>
+                        <option value="crypto">Kripto ile Öde</option>
+                        <option value="bank">Banka Havalesi (40 TL = $1)</option>
+                    </select>
+                </div>
+                
+                <div id="balancePaymentInfo">
+                    <div class="form-group" style="background-color: var(--primary-light); padding: 1rem; border-radius: var(--border-radius);">
+                        <p><strong>Kullanılabilir Bakiye:</strong> $<span id="availableBalanceUpgrade">0.00</span></p>
+                        <p class="form-text" style="margin-top: 0.5rem; color: var(--danger);">Yeterli bakiye bulunmamaktadır</p>
+                    </div>
+                </div>
+                
+                <div id="cryptoPaymentInfo" style="display: none;">
+                    <div class="form-group" style="background-color: var(--primary-light); padding: 1rem; border-radius: var(--border-radius);">
+                        <p>Ödeme adresine <strong>$<span id="cryptoPaymentAmount">5.00</span></strong> değerinde kripto gönderin</p>
+                        <div style="margin-top: 0.5rem;">
+                            <code style="word-break: break-all;" id="cryptoPaymentAddress">1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</code>
+                            <button class="btn btn-sm" style="margin-top: 0.5rem; background-color: var(--primary); color: white;" id="copyPaymentAddressBtn">
+                                <i class="fas fa-copy"></i> Adresi Kopyala
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="bankPaymentInfo" style="display: none;">
+                    <div class="form-group" style="background-color: var(--primary-light); padding: 1rem; border-radius: var(--border-radius);">
+                        <p><strong>Banka Adı:</strong> WasMining Bank</p>
+                        <p><strong>Şube Kodu:</strong> 1234</p>
+                        <p><strong>Hesap No:</strong> 5678901234</p>
+                        <p><strong>IBAN:</strong> TR12 3456 7890 1234 5678 9012 34</p>
+                        <p><strong>Alıcı Adı:</strong> WasMining LTD</p>
+                        <p class="form-text" style="margin-top: 0.5rem;">Havale yaptıktan sonra dekontu destek ekibine iletin</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="confirmUpgrade">
+                    <i class="fas fa-bolt"></i> Hash Hızını Artır
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User Data
+        let user = null;
+        let isMining = false;
+        let hashRate = 10; // Initial hash rate (10 H/s bonus)
+        let totalEarnings = 0;
+        let miningInterval;
+        let miningTime = 0;
+        let todayMiningTime = 0;
+        let isFirstDeposit = true;
+        
+        // Token Balances
+        const tokenBalances = {
+            usdt: 0,
+            usdc: 0,
+            btc: 0,
+            eth: 0,
+            bnb: 0
+        };
+        
+        // Token Prices (in USD)
+        const tokenPrices = {
+            usdt: 1,
+            usdc: 1,
+            btc: 50000,
+            eth: 3000,
+            bnb: 400
+        };
+        
+        // DOM Elements
+        const authContainer = document.getElementById('authContainer');
+        const mainDashboard = document.getElementById('mainDashboard');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+        const showLogin = document.getElementById('showLogin');
+        const showRegister = document.getElementById('showRegister');
+        const bonusBanner = document.getElementById('bonusBanner');
+        
+        // Mining Elements
+        const startMiningBtn = document.getElementById('startMiningBtn');
+        const stopMiningBtn = document.getElementById('stopMiningBtn');
+        const upgradeBtn = document.getElementById('upgradeBtn');
+        const hashRateDisplay = document.getElementById('hashRate');
+        const secondEarningsDisplay = document.getElementById('secondEarnings');
+        const totalEarningsDisplay = document.getElementById('totalEarnings');
+        const miningTimeDisplay = document.getElementById('miningTime');
+        
+        // Modal Elements
+        const depositModal = document.getElementById('depositModal');
+        const withdrawModal = document.getElementById('withdrawModal');
+        const convertModal = document.getElementById('convertModal');
+        const upgradeModal = document.getElementById('upgradeModal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        
+        // Deposit Elements
+        const depositMethod = document.getElementById('depositMethod');
+        const bankDepositInfo = document.getElementById('bankDepositInfo');
+        const cryptoDepositInfo = document.getElementById('cryptoDepositInfo');
+        const cryptoDepositLabel = document.getElementById('cryptoDepositLabel');
+        const cryptoDepositText = document.getElementById('cryptoDepositText');
+        const cryptoAddress = document.getElementById('cryptoAddress');
+        
+        // Withdraw Elements
+        const withdrawMethod = document.getElementById('withdrawMethod');
+        const usdtWithdrawInfo = document.getElementById('usdtWithdrawInfo');
+        const bankWithdrawInfo = document.getElementById('bankWithdrawInfo');
+        
+        // Convert Elements
+        const convertFrom = document.getElementById('convertFrom');
+        const convertTo = document.getElementById('convertTo');
+        const convertAmount = document.getElementById('convertAmount');
+        const availableBalance = document.getElementById('availableBalance');
+        const convertedAmount = document.getElementById('convertedAmount');
+        const convertedSymbol = document.getElementById('convertedSymbol');
+        
+        // Upgrade Elements
+        const hashAmount = document.getElementById('hashAmount');
+        const upgradeCost = document.getElementById('upgradeCost');
+        const upgradePaymentMethod = document.getElementById('upgradePaymentMethod');
+        const balancePaymentInfo = document.getElementById('balancePaymentInfo');
+        const cryptoPaymentInfo = document.getElementById('cryptoPaymentInfo');
+        const bankPaymentInfo = document.getElementById('bankPaymentInfo');
+        const availableBalanceUpgrade = document.getElementById('availableBalanceUpgrade');
+        const cryptoPaymentAmount = document.getElementById('cryptoPaymentAmount');
+        
+        // Tab Switching
+        loginTab.addEventListener('click', () => {
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+        });
+        
+        registerTab.addEventListener('click', () => {
+            registerTab.classList.add('active');
+            loginTab.classList.remove('active');
+            registerForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+        });
+        
+        showLogin.addEventListener('click', () => {
+            loginTab.click();
+        });
+        
+        showRegister.addEventListener('click', () => {
+            registerTab.click();
+        });
+        
+        // Login Form
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                alert('Lütfen tüm alanları doldurun');
+                return;
+            }
+            
+            // For demo purposes, any login works
+            user = {
+                name: email.split('@')[0],
+                email: email,
+                balance: 0
+            };
+            
+            // Show dashboard
+            authContainer.classList.add('hidden');
+            mainDashboard.classList.remove('hidden');
+            
+            // Update user info
+            document.getElementById('userName').textContent = user.name;
+            document.querySelector('.user-avatar').textContent = user.name.charAt(0).toUpperCase();
+            
+            // Start mining automatically after login
+            setTimeout(startMining, 1000);
+        });
+        
+        // Register Form
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            // Simple validation
+            if (!name || !email || !password || !confirmPassword) {
+                alert('Lütfen tüm alanları doldurun');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Şifreler eşleşmiyor');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Şifre en az 6 karakter olmalıdır');
+                return;
+            }
+            
+            // For demo purposes, any registration works
+            user = {
+                name: name,
+                email: email,
+                balance: 0
+            };
+            
+            // Show bonus banner
+            registerForm.classList.add('hidden');
+            bonusBanner.classList.remove('hidden');
+            
+            // After 3 seconds, show dashboard
+            setTimeout(() => {
+                authContainer.classList.add('hidden');
+                mainDashboard.classList.remove('hidden');
+                
+                // Update user info
+                document.getElementById('userName').textContent = user.name;
+                document.querySelector('.user-avatar').textContent = user.name.charAt(0).toUpperCase();
+                
+                // Start mining automatically after registration
+                setTimeout(startMining, 1000);
+            }, 3000);
+        });
+        
+        // Mining Functions
+        function startMining() {
+            if (isMining) return;
+            
+            isMining = true;
+            startMiningBtn.disabled = true;
+            stopMiningBtn.disabled = false;
+            
+            document.querySelector('.status-indicator').className = 'status-indicator status-active';
+            document.querySelector('.status-text').textContent = 'Madencilik Çalışıyor';
+            
+            // Start timer
+            const startTime = Date.now() - (miningTime * 1000);
+            const todayStartTime = Date.now() - (todayMiningTime * 1000);
+            
+            // Simulate mining
+            miningInterval = setInterval(() => {
+                const now = Date.now();
+                miningTime = Math.floor((now - startTime) / 1000);
+                todayMiningTime = Math.floor((now - todayStartTime) / 1000);
+                
+                // Calculate earnings (0.25$ per H/s per day)
+                const earningsPerSecond = (hashRate * 0.25) / 86400;
+                totalEarnings += earningsPerSecond;
+                
+                updateStats();
+            }, 1000);
+        }
+        
+        function stopMining() {
+            if (!isMining) return;
+            
+            isMining = false;
+            startMiningBtn.disabled = false;
+            stopMiningBtn.disabled = true;
+            
+            document.querySelector('.status-indicator').className = 'status-indicator status-inactive';
+            document.querySelector('.status-text').textContent = 'Madencilik Durdu';
+            
+            clearInterval(miningInterval);
+        }
+        
+        function updateStats() {
+            hashRateDisplay.textContent = `${hashRate} H/s`;
+            
+            // Calculate earnings per second
+            const earningsPerSecond = (hashRate * 0.25) / 86400;
+            secondEarningsDisplay.textContent = `$${earningsPerSecond.toFixed(8)}`;
+            
+            // Calculate daily earnings
+            dailyEarnings = hashRate * 0.25;
+            
+            totalEarningsDisplay.textContent = `$${totalEarnings.toFixed(2)}`;
+            
+            // Update mining time display
+            const hours = Math.floor(miningTime / 3600).toString().padStart(2, '0');
+            const minutes = Math.floor((miningTime % 3600) / 60).toString().padStart(2, '0');
+            const seconds = (miningTime % 60).toString().padStart(2, '0');
+            miningTimeDisplay.textContent = `${hours}:${minutes}:${seconds}`;
+            
+            // Update today mining time
+            const todayHours = Math.floor(todayMiningTime / 3600).toString().padStart(2, '0');
+            const todayMinutes = Math.floor((todayMiningTime % 3600) / 60).toString().padStart(2, '0');
+            const todaySeconds = (todayMiningTime % 60).toString().padStart(2, '0');
+            document.querySelectorAll('.stat-change')[3].innerHTML = `<span>Bugün: ${todayHours}:${todayMinutes}:${todaySeconds}</span>`;
+        }
+        
+        // Mining Buttons
+        startMiningBtn.addEventListener('click', startMining);
+        stopMiningBtn.addEventListener('click', stopMining);
+        
+        // Deposit Method Change
+        depositMethod.addEventListener('change', (e) => {
+            const method = e.target.value;
+            
+            bankDepositInfo.style.display = 'none';
+            cryptoDepositInfo.style.display = 'none';
+            
+            if (method === 'bank') {
+                bankDepositInfo.style.display = 'block';
+            } else {
+                cryptoDepositInfo.style.display = 'block';
+                
+                // Update crypto info based on selection
+                if (method === 'usdt') {
+                    cryptoDepositLabel.textContent = 'USDT (TRC20) Adresi';
+                    cryptoDepositText.textContent = 'Sadece TRC20 ağı üzerinden USDT gönderin';
+                    cryptoAddress.textContent = 'TNPmKjZ6QYdXJ7C8n9RvW1a2b3c4d5e6f7g8';
+                } else if (method === 'btc') {
+                    cryptoDepositLabel.textContent = 'Bitcoin (BTC) Adresi';
+                    cryptoDepositText.textContent = 'Sadece Bitcoin ağı üzerinden BTC gönderin';
+                    cryptoAddress.textContent = '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa';
+                } else if (method === 'eth') {
+                    cryptoDepositLabel.textContent = 'Ethereum (ETH) Adresi';
+                    cryptoDepositText.textContent = 'Sadece Ethereum ağı üzerinden ETH gönderin';
+                    cryptoAddress.textContent = '0x71C7656EC7ab88b098defB751B7401B5f6d8976F';
+                }
+            }
+        });
+        
+        // Withdraw Method Change
+        withdrawMethod.addEventListener('change', (e) => {
+            const method = e.target.value;
+            
+            usdtWithdrawInfo.style.display = 'none';
+            bankWithdrawInfo.style.display = 'none';
+            
+            if (method === 'usdt') {
+                usdtWithdrawInfo.style.display = 'block';
+            } else if (method === 'bank') {
+                bankWithdrawInfo.style.display = 'block';
+            }
+        });
+        
+        // Convert From Change
+        convertFrom.addEventListener('change', (e) => {
+            updateAvailableBalance();
+        });
+        
+        // Convert Amount Input
+        convertAmount.addEventListener('input', (e) => {
+            updateConvertedAmount();
+        });
+        
+        // Convert To Change
+        convertTo.addEventListener('change', (e) => {
+            updateConvertedAmount();
+        });
+        
+        function updateAvailableBalance() {
+            const fromToken = convertFrom.value;
+            availableBalance.textContent = tokenBalances[fromToken].toFixed(2);
+            availableBalanceUpgrade.textContent = (tokenBalances.usdt + tokenBalances.usdc).toFixed(2);
+        }
+        
+        function updateConvertedAmount() {
+            const fromToken = convertFrom.value;
+            const toToken = convertTo.value;
+            const amount = parseFloat(convertAmount.value) || 0;
+            
+            // Simple conversion (in real app, use actual exchange rates)
+            const convertedValue = amount * (tokenPrices[fromToken] / tokenPrices[toToken]);
+            convertedAmount.textContent = convertedValue.toFixed(6);
+            convertedSymbol.textContent = toToken.toUpperCase();
+        }
+        
+        // Upgrade Payment Method Change
+        upgradePaymentMethod.addEventListener('change', (e) => {
+            const method = e.target.value;
+            
+            balancePaymentInfo.style.display = 'none';
+            cryptoPaymentInfo.style.display = 'none';
+            bankPaymentInfo.style.display = 'none';
+            
+            if (method === 'balance') {
+                balancePaymentInfo.style.display = 'block';
+            } else if (method === 'crypto') {
+                cryptoPaymentInfo.style.display = 'block';
+            } else if (method === 'bank') {
+                bankPaymentInfo.style.display = 'block';
+            }
+        });
+        
+        // Hash Amount Input
+        hashAmount.addEventListener('input', (e) => {
+            const amount = parseInt(hashAmount.value) || 10;
+            const cost = (amount / 10) * 5; // 5$ per 10 H/s
+            upgradeCost.textContent = cost.toFixed(2);
+            cryptoPaymentAmount.textContent = cost.toFixed(2);
+        });
+        
+        // Modal Buttons
+        document.getElementById('depositBtn').addEventListener('click', () => {
+            depositModal.classList.add('active');
+        });
+        
+        document.getElementById('withdrawBtn').addEventListener('click', () => {
+            withdrawModal.classList.add('active');
+        });
+        
+        document.getElementById('convertBtn').addEventListener('click', () => {
+            updateAvailableBalance();
+            convertModal.classList.add('active');
+        });
+        
+        document.getElementById('upgradeBtn').addEventListener('click', () => {
+            upgradeModal.classList.add('active');
+        });
+        
+        // Close Modals
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                depositModal.classList.remove('active');
+                withdrawModal.classList.remove('active');
+                convertModal.classList.remove('active');
+                upgradeModal.classList.remove('active');
+            });
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === depositModal) depositModal.classList.remove('active');
+            if (e.target === withdrawModal) withdrawModal.classList.remove('active');
+            if (e.target === convertModal) convertModal.classList.remove('active');
+            if (e.target === upgradeModal) upgradeModal.classList.remove('active');
+        });
+        
+        // Copy Address Buttons
+        document.getElementById('copyAddressBtn').addEventListener('click', () => {
+            const address = cryptoAddress.textContent;
+            navigator.clipboard.writeText(address).then(() => {
+                const btn = document.getElementById('copyAddressBtn');
+                btn.innerHTML = '<i class="fas fa-check"></i> Kopyalandı';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i> Adresi Kopyala';
+                }, 2000);
+            });
+        });
+        
+        document.getElementById('copyPaymentAddressBtn').addEventListener('click', () => {
+            const address = document.getElementById('cryptoPaymentAddress').textContent;
+            navigator.clipboard.writeText(address).then(() => {
+                const btn = document.getElementById('copyPaymentAddressBtn');
+                btn.innerHTML = '<i class="fas fa-check"></i> Kopyalandı';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i> Adresi Kopyala';
+                }, 2000);
+            });
+        });
+        
+        // Confirm Buttons
+        document.getElementById('confirmDeposit').addEventListener('click', () => {
+            const amount = parseFloat(document.getElementById('depositAmount').value);
+            const method = document.getElementById('depositMethod').value;
+            
+            if (!amount || amount < 10) {
+                alert('Minimum yatırım miktarı $10');
+                return;
+            }
+            
+            // Apply first deposit bonus
+            let bonus = 0;
+            if (isFirstDeposit) {
+                bonus = amount * 0.15;
+                isFirstDeposit = false;
+                alert(`Tebrikler! İlk yatırım bonusu olarak $${bonus.toFixed(2)} hesabınıza eklendi.`);
+            }
+            
+            const totalAmount = amount + bonus;
+            
+            alert(`$${amount} yatırım talebiniz alınmıştır (${method}). Toplam $${totalAmount.toFixed(2)} ($${bonus.toFixed(2)} bonus) hesabınıza eklenecektir. Demo uygulamasında gerçek işlem yapılmamaktadır.`);
+            depositModal.classList.remove('active');
+            
+            // For demo, add to USDT balance
+            if (method === 'usdt') {
+                tokenBalances.usdt += totalAmount;
+            } else {
+                tokenBalances.usdt += totalAmount;
+            }
+        });
+        
+        document.getElementById('confirmWithdraw').addEventListener('click', () => {
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+            const method = document.getElementById('withdrawMethod').value;
+            
+            if (!amount || amount < 5) {
+                alert('Minimum çekim miktarı $5');
+                return;
+            }
+            
+            if (amount > totalEarnings) {
+                alert('Çekim miktarı toplam kazancınızı aşamaz');
+                return;
+            }
+            
+            alert(`$${amount} çekim talebiniz alınmıştır (${method}). Çekim işlemi en geç 15 dakika içinde tamamlanacaktır. Demo uygulamasında gerçek işlem yapılmamaktadır.`);
+            withdrawModal.classList.remove('active');
+            
+            // For demo, subtract from earnings
+            totalEarnings -= amount;
+            updateStats();
+        });
+        
+        document.getElementById('confirmConvert').addEventListener('click', () => {
+            const fromToken = convertFrom.value;
+            const toToken = convertTo.value;
+            const amount = parseFloat(convertAmount.value) || 0;
+            
+            if (amount <= 0) {
+                alert('Lütfen geçerli bir miktar girin');
+                return;
+            }
+            
+            if (amount > tokenBalances[fromToken]) {
+                alert('Yetersiz bakiye');
+                return;
+            }
+            
+            // Simple conversion (in real app, use actual exchange rates)
+            const convertedValue = amount * (tokenPrices[fromToken] / tokenPrices[toToken]);
+            
+            // Update balances
+            tokenBalances[fromToken] -= amount;
+            tokenBalances[toToken] += convertedValue;
+            
+            alert(`${amount} ${fromToken.toUpperCase()} başarıyla ${convertedValue.toFixed(6)} ${toToken.toUpperCase()} olarak dönüştürüldü.`);
+            convertModal.classList.remove('active');
+        });
+        
+        document.getElementById('confirmUpgrade').addEventListener('click', () => {
+            const amount = parseInt(hashAmount.value) || 10;
+            const cost = (amount / 10) * 5; // 5$ per 10 H/s
+            const method = upgradePaymentMethod.value;
+            
+            if (method === 'balance' && cost > tokenBalances.usdt + tokenBalances.usdc) {
+                alert('Yetersiz bakiye');
+                return;
+            }
+            
+            // For demo, just increase hash rate
+            hashRate += amount;
+            
+            alert(`${amount} H/s hash hızı başarıyla satın alındı. Toplam hash hızınız: ${hashRate} H/s`);
+            upgradeModal.classList.remove('active');
+            updateStats();
+        });
+        
+        // Initialize
+        updateStats();
+    </script>
+</body>
+</html>
